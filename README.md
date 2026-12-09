@@ -1,6 +1,6 @@
 # n8n-nodes-okdata
 
-An [n8n](https://n8n.io/) community node for [okdata](https://okdata.online/?src=n8n-node): public data from social media and online stores for your workflows and AI agents. Search TikTok, YouTube, X, Reddit and Amazon; read Instagram profiles and posts; get the comments on TikTok, YouTube, Instagram and Reddit posts, Amazon product reviews and YouTube transcripts. RedNote (Xiaohongshu), Douyin, WeChat and Weibo are covered too. One okdata API key covers 230+ endpoints on 23 platforms, pay per call with no subscription. You need no platform accounts, cookies or QR logins.
+An [n8n](https://n8n.io/) community node for [okdata](https://okdata.online/?src=n8n-node): public data from social media and online stores for your workflows and AI agents. Search TikTok, YouTube, X, Reddit and Amazon; read Instagram profiles and posts; get the comments on TikTok, YouTube, Instagram and Reddit posts, Amazon product reviews and YouTube transcripts. RedNote (Xiaohongshu), Douyin, WeChat and Weibo are covered too. One okdata API key covers 500+ endpoints on 69 platforms, pay per call with no subscription. You need no platform accounts, cookies or QR logins.
 
 [Installation](#installation) · [Operations](#operations) · [Credentials](#credentials) · [Usage](#usage) · [Costs](#costs) · [Compatibility](#compatibility) · [Resources](#resources)
 

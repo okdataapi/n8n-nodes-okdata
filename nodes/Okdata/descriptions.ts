@@ -27,7 +27,7 @@ const resource: INodeProperties = {
 		{
 			name: 'Any Endpoint',
 			value: 'endpoint',
-			description: 'Find or call any of the 230+ okdata endpoints',
+			description: 'Find or call any of the 500+ okdata endpoints',
 		},
 	],
 	default: 'tiktok',

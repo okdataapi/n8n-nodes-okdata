@@ -267,7 +267,7 @@ export class Okdata implements INodeType {
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
-			'Public social media and e-commerce data from TikTok, YouTube, Instagram, X, Reddit, Amazon and 17 more platforms, pay per call',
+			'Public social media and e-commerce data from TikTok, YouTube, Instagram, X, Reddit, Amazon and 60+ more platforms, pay per call',
 		defaults: {
 			name: 'okdata',
 		},
