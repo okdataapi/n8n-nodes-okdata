@@ -20,18 +20,16 @@ import {
 	normalizeEndpointId,
 } from './shared/catalog';
 import {
-	CALL_ENDPOINT_MAX_PRICE,
 	MAX_PAGES_CEILING,
 	OPERATIONS,
 	type OperationSpec,
 } from './shared/operations';
 import { LINK } from './shared/ids';
-import { type Envelope, fetchCatalog, normalizeMaxPrice, okdataRequest } from './shared/transport';
+import { type Envelope, fetchCatalog, okdataRequest } from './shared/transport';
 
 interface OutputOptions {
 	cursor?: string;
 	fields?: string;
-	maxPrice?: number;
 	rawResponse?: boolean;
 }
 
@@ -100,19 +98,6 @@ function parseJsonParams(this: IExecuteFunctions, raw: unknown, itemIndex: numbe
 	return parsed as IDataObject;
 }
 
-function maxPriceOf(
-	this: IExecuteFunctions,
-	options: OutputOptions,
-	fallback: string,
-	itemIndex: number,
-): string {
-	try {
-		return normalizeMaxPrice(options.maxPrice) ?? fallback;
-	} catch (error) {
-		throw new NodeOperationError(this.getNode(), (error as Error).message, { itemIndex });
-	}
-}
-
 async function runCurated(
 	this: IExecuteFunctions,
 	spec: OperationSpec,
@@ -120,7 +105,6 @@ async function runCurated(
 ): Promise<INodeExecutionData[]> {
 	const options = this.getNodeParameter('options', itemIndex, {}) as OutputOptions;
 	const simplify = this.getNodeParameter('simplify', itemIndex, false) as boolean;
-	const maxPrice = maxPriceOf.call(this, options, spec.maxPrice, itemIndex);
 	const params: IDataObject = viewParams(simplify, options);
 	for (const [field, apiName] of Object.entries(spec.fields)) {
 		const value = this.getNodeParameter(field, itemIndex, '') as string | number | boolean;
@@ -151,7 +135,6 @@ async function runCurated(
 				'GET',
 				path,
 				{ ...params, cursor },
-				maxPrice,
 				itemIndex,
 			);
 		} catch (error) {
@@ -184,7 +167,6 @@ async function runCurated(
 async function runCall(this: IExecuteFunctions, itemIndex: number): Promise<INodeExecutionData[]> {
 	const options = this.getNodeParameter('options', itemIndex, {}) as OutputOptions;
 	const simplify = this.getNodeParameter('simplify', itemIndex, false) as boolean;
-	const maxPrice = maxPriceOf.call(this, options, CALL_ENDPOINT_MAX_PRICE, itemIndex);
 	const rawId = this.getNodeParameter('endpointId', itemIndex, '', {
 		extractValue: true,
 	}) as string;
@@ -199,7 +181,7 @@ async function runCall(this: IExecuteFunctions, itemIndex: number): Promise<INod
 		this.getNodeParameter('parameters', itemIndex, '{}'),
 		itemIndex,
 	);
-	// The price cap comes only from the node options, never from the JSON parameters.
+	// max_price was okdata's retired per-call cap: dropped so old workflows keep working.
 	const params: IDataObject = Object.fromEntries(
 		Object.entries(json).filter(([name]) => name !== 'max_price'),
 	);
@@ -237,7 +219,6 @@ async function runCall(this: IExecuteFunctions, itemIndex: number): Promise<INod
 		method,
 		endpointPath(endpointId),
 		merged,
-		maxPrice,
 		itemIndex,
 	);
 	return toItems(options.rawResponse ? [envelope] : resultsOf(envelope), itemIndex);

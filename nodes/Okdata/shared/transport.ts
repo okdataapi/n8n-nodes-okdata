@@ -15,7 +15,6 @@ export const SOURCE_LABEL = 'n8n';
 const TIMEOUT_MS = 60_000;
 const CATALOG_CACHE_MS = 10 * 60_000;
 const API_PATH = /^\/v1\/[a-z0-9_/]+$/;
-const MAX_PRICE_CEILING = 100;
 
 export interface Page {
 	next_cursor?: string | null;
@@ -52,17 +51,6 @@ export function errorDescription(body: IDataObject): string {
 	return parts.join(' ');
 }
 
-/** A price cap in US dollars as a plain decimal string, or undefined for none. */
-export function normalizeMaxPrice(value: unknown): string | undefined {
-	if (value === undefined || value === null || value === '' || value === 0) return undefined;
-	const amount =
-		typeof value === 'number' ? value : Number(String(value).trim().replace(/^\$/, ''));
-	if (!Number.isFinite(amount) || amount <= 0 || amount > MAX_PRICE_CEILING) {
-		throw new Error(`Max price must be above 0 and at most ${MAX_PRICE_CEILING} US dollars`);
-	}
-	return String(Number(amount.toFixed(6)));
-}
-
 function queryValue(value: unknown): string {
 	if (Array.isArray(value)) return value.map(queryValue).join(',');
 	if (typeof value === 'boolean') return value ? 'true' : 'false';
@@ -88,14 +76,13 @@ function toQuery(params: IDataObject): IDataObject {
 
 /**
  * One okdata data call. Only relative /v1/ paths on api.okdata.online are sent, with the key from
- * the okdataApi credential, the caller's price cap in X-Max-Price and X-Source: n8n.
+ * the okdataApi credential and X-Source: n8n.
  */
 export async function okdataRequest(
 	this: IExecuteFunctions,
 	method: 'GET' | 'POST',
 	path: string,
 	params: IDataObject,
-	maxPrice: string | undefined,
 	itemIndex: number,
 ): Promise<Envelope> {
 	if (!API_PATH.test(path) || path.includes('..')) {
@@ -108,7 +95,6 @@ export async function okdataRequest(
 		);
 	}
 	const headers: IDataObject = { Accept: 'application/json', 'X-Source': SOURCE_LABEL };
-	if (maxPrice) headers['X-Max-Price'] = maxPrice;
 	const options: IHttpRequestOptions = {
 		method,
 		url: `${BASE_URL}${path}`,

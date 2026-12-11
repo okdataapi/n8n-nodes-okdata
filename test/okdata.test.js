@@ -192,7 +192,7 @@ for (const [key, [fields, pathName, query]] of Object.entries(CURATED)) {
 		assert.equal(options.url, `https://api.okdata.online${pathName}`);
 		assert.deepEqual(options.qs, query);
 		assert.equal(options.headers['X-Source'], 'n8n');
-		assert.equal(options.headers['X-Max-Price'], spec.maxPrice);
+		assert.equal(options.headers['X-Max-Price'], undefined);
 		assert.equal(out.length, spec.list ? 2 : 1);
 		assert.deepEqual(out[0].pairedItem, { item: 0 });
 	});
@@ -282,7 +282,7 @@ test('options: simplify, fields, cursor, max price and raw response', async () =
 		operation: 'searchPosts',
 		query: 'a',
 		simplify: true,
-		options: { fields: 'id,text', cursor: 'c9', maxPrice: 0.005, rawResponse: true },
+		options: { fields: 'id,text', cursor: 'c9', maxPrice: 0.005, rawResponse: true }, // maxPrice: a leftover setting, ignored
 	};
 	const { out, calls } = await run(params, () => [
 		200,
@@ -293,7 +293,7 @@ test('options: simplify, fields, cursor, max price and raw response', async () =
 	assert.equal(options.qs.view, 'compact');
 	assert.equal(options.qs.fields, 'id,text');
 	assert.equal(options.qs.cursor, 'c9');
-	assert.equal(options.headers['X-Max-Price'], '0.005');
+	assert.equal(options.headers['X-Max-Price'], undefined);
 	assert.equal(out.length, 1);
 	assert.equal(out[0].json.page.next_cursor, 'c10');
 	assert.equal(out[0].json.meta.billing.amount, '0.002');
@@ -336,7 +336,7 @@ test('max pages follows next_cursor on the new list operations too', async () =>
 	);
 	assert.equal(calls.auth.length, 3);
 	assert.equal(calls.auth[2].options.qs.cursor, 'c2');
-	assert.equal(calls.auth[2].options.headers['X-Max-Price'], '0.01');
+	assert.equal(calls.auth[2].options.headers['X-Max-Price'], undefined);
 	assert.equal(out.length, 3);
 });
 
@@ -425,7 +425,7 @@ test('call: any endpoint by id with JSON parameters; max_price in JSON is ignore
 	const { options } = calls.auth[0];
 	assert.equal(options.url, 'https://api.okdata.online/v1/bilibili/trends/list');
 	assert.deepEqual(options.qs, {});
-	assert.equal(options.headers['X-Max-Price'], '0.1');
+	assert.equal(options.headers['X-Max-Price'], undefined);
 	assert.equal(out[0].json.name, 'topic');
 });
 
@@ -486,14 +486,6 @@ test('transport refuses paths outside the okdata API', async () => {
 	assert.equal(calls.auth.length, 0);
 });
 
-test('max price normalization', () => {
-	assert.equal(transport.normalizeMaxPrice(0.05), '0.05');
-	assert.equal(transport.normalizeMaxPrice('$1'), '1');
-	assert.equal(transport.normalizeMaxPrice(undefined), undefined);
-	assert.throws(() => transport.normalizeMaxPrice(-1));
-	assert.throws(() => transport.normalizeMaxPrice(1000));
-});
-
 test('id clean-up', () => {
 	assert.equal(
 		ids.youtubeVideoId('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=1'),
@@ -535,11 +527,10 @@ test('credential: bearer header and a free test request', () => {
 	assert.equal(credential.test.request.url, '/v1/account');
 });
 
-test('every operation default cap covers the endpoint max charge in the catalog', () => {
+test('every operation endpoint and parameter exists in the catalog', () => {
 	for (const spec of Object.values(OPERATIONS)) {
 		const endpoint = CATALOG.data.endpoints.find((e) => e.id === spec.endpointId);
 		assert.ok(endpoint, spec.endpointId);
-		assert.ok(Number(endpoint.maxCharge) <= Number(spec.maxPrice), spec.endpointId);
 		const accepted = new Set(endpoint.params.map((p) => p.name));
 		for (const apiName of [...Object.values(spec.fields), ...Object.values(spec.linkParam ?? {})])
 			assert.ok(accepted.has(apiName), `${spec.endpointId} ${apiName}`);

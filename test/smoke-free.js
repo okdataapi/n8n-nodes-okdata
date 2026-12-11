@@ -68,12 +68,8 @@ async function main() {
 		const accepted = new Set(endpoint.params.map((p) => p.name));
 		for (const apiName of [...Object.values(spec.fields), ...Object.values(spec.linkParam ?? {})])
 			assert.ok(accepted.has(apiName), `${key}: ${apiName}`);
-		assert.ok(
-			Number(endpoint.maxCharge) <= Number(spec.maxPrice),
-			`${key}: max charge above default cap`,
-		);
 		console.log(
-			`ok  ${key.padEnd(28)} ${spec.endpointId.padEnd(34)} $${endpoint.price}/${endpoint.unit} (cap $${spec.maxPrice})`,
+			`ok  ${key.padEnd(28)} ${spec.endpointId.padEnd(34)} $${endpoint.price}/${endpoint.unit}`,
 		);
 	}
 	console.log('live smoke test passed (free routes only)');

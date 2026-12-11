@@ -864,15 +864,6 @@ const outputFields: INodeProperties[] = [
 				description: 'Comma-separated fields to keep in each result, with dots for nested fields',
 			},
 			{
-				displayName: 'Max Price Per Call (USD)',
-				name: 'maxPrice',
-				type: 'number',
-				typeOptions: { minValue: 0.0001, maxValue: 100, numberPrecision: 4 },
-				default: 0.1,
-				description:
-					'A call priced above this cap is refused by okdata before it runs. Without this option each operation uses a cap a little above its current price.',
-			},
-			{
 				displayName: 'Raw Response',
 				name: 'rawResponse',
 				type: 'boolean',
