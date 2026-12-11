@@ -12,28 +12,28 @@ Follow the [community nodes installation guide](https://docs.n8n.io/integrations
 
 | Resource              | Operation            | What it returns                                                                                                                      | Price per call       |
 | --------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------- |
-| TikTok                | Search Videos        | Videos by keyword, with plays, likes, comments and shares                                                                            | $0.002               |
-| TikTok                | Get Video Comments   | Comments on a video, with likes and reply counts                                                                                     | $0.002               |
-| YouTube               | Search Videos        | Videos by keyword, with views, length and channel                                                                                    | $0.004               |
-| YouTube               | Get Video Comments   | Comments on a video, top or newest first                                                                                             | $0.002               |
-| YouTube               | Get Transcript       | A video's transcript with timestamps                                                                                                 | $0.004               |
-| Instagram             | Get Profile          | An account by handle: name, bio, followers, following and post count                                                                 | $0.004               |
-| Instagram             | Get Posts            | An account's posts or reels, newest first                                                                                            | $0.004               |
-| Instagram             | Get Post Comments    | Comments on a post or reel, newest first                                                                                             | $0.004               |
-| X (Twitter)           | Search Posts         | Posts by query, X search operators included                                                                                          | $0.002               |
-| Reddit                | Search Posts         | Posts by keyword, optionally from the last day, week, month or year                                                                  | $0.004               |
-| Reddit                | Get Post Comments    | Comments on a post with the first levels of replies                                                                                  | $0.002               |
-| Amazon                | Search Products      | Products in a country's Amazon store by keyword: price, rating, ratings count and badges                                             | $0.006               |
-| Amazon                | Get Product Reviews  | Customer reviews of a product: stars, text, date and verified purchase                                                               | $0.006               |
-| RedNote (Xiaohongshu) | Search Notes         | Notes by keyword, newest or most popular first                                                                                       | $0.02                |
-| RedNote (Xiaohongshu) | Get Note Comments    | Comments on a note, with likes and replies                                                                                           | $0.02                |
-| Douyin                | Search Videos        | Videos by keyword, with likes, comments and shares                                                                                   | $0.02                |
-| Douyin                | Get Video Comments   | Top comments on a video                                                                                                              | $0.002               |
-| Douyin                | Get Hot Search       | The current hot search board                                                                                                         | $0.002               |
-| WeChat                | Search Articles      | Official Account articles and Channels videos by keyword                                                                             | $0.02                |
-| WeChat                | Get Account Articles | An Official Account's published articles, newest first                                                                               | $0.02                |
-| WeChat                | Get Article Stats    | Reads, likes, shares, saves and comments of an article                                                                               | $0.02                |
-| Weibo                 | Get Hot Search       | The current hot search list                                                                                                          | $0.002               |
+| TikTok                | Search Videos        | Videos by keyword, with plays, likes, comments and shares                                                                            | $0.0025              |
+| TikTok                | Get Video Comments   | Comments on a video, with likes and reply counts                                                                                     | $0.0025              |
+| YouTube               | Search Videos        | Videos by keyword, with views, length and channel                                                                                    | $0.005               |
+| YouTube               | Get Video Comments   | Comments on a video, top or newest first                                                                                             | $0.0025              |
+| YouTube               | Get Transcript       | A video's transcript with timestamps                                                                                                 | $0.005               |
+| Instagram             | Get Profile          | An account by handle: name, bio, followers, following and post count                                                                 | $0.005               |
+| Instagram             | Get Posts            | An account's posts or reels, newest first                                                                                            | $0.005               |
+| Instagram             | Get Post Comments    | Comments on a post or reel, newest first                                                                                             | $0.005               |
+| X (Twitter)           | Search Posts         | Posts by query, X search operators included                                                                                          | $0.0025              |
+| Reddit                | Search Posts         | Posts by keyword, optionally from the last day, week, month or year                                                                  | $0.005               |
+| Reddit                | Get Post Comments    | Comments on a post with the first levels of replies                                                                                  | $0.0025              |
+| Amazon                | Search Products      | Products in a country's Amazon store by keyword: price, rating, ratings count and badges                                             | $0.022               |
+| Amazon                | Get Product Reviews  | Customer reviews of a product: stars, text, date and verified purchase                                                               | $0.022               |
+| RedNote (Xiaohongshu) | Search Notes         | Notes by keyword, newest or most popular first                                                                                       | $0.045               |
+| RedNote (Xiaohongshu) | Get Note Comments    | Comments on a note, with likes and replies                                                                                           | $0.045               |
+| Douyin                | Search Videos        | Videos by keyword, with likes, comments and shares                                                                                   | $0.022               |
+| Douyin                | Get Video Comments   | Top comments on a video                                                                                                              | $0.0025              |
+| Douyin                | Get Hot Search       | The current hot search board                                                                                                         | $0.0025              |
+| WeChat                | Search Articles      | Official Account articles and Channels videos by keyword                                                                             | $0.022               |
+| WeChat                | Get Account Articles | An Official Account's published articles, newest first                                                                               | $0.022               |
+| WeChat                | Get Article Stats    | Reads, likes, shares, saves and comments of an article                                                                               | $0.035               |
+| Weibo                 | Get Hot Search       | The current hot search list                                                                                                          | $0.0025              |
 | Any Endpoint          | Find                 | Endpoints for a need described in plain words, with price and parameters                                                             | free                 |
 | Any Endpoint          | Call                 | Any endpoint by ID: AliExpress, Telegram, Meta Ad Library, Google Ads Transparency, Bilibili, Kuaishou, Zhihu, Taobao, 1688 and more | the endpoint's price |
 
