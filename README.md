@@ -73,9 +73,7 @@ Use a key made for this n8n instance, and give it daily or monthly spending limi
 
 okdata is pay per call with no subscription, and new accounts get trial credit. Each call is billed to your okdata balance at the endpoint's price, and every endpoint has its own price ([okdata.online/apis](https://okdata.online/apis/?src=n8n-node)). Each page is a separate call, so Max Pages = 3 makes up to three calls.
 
-Every operation sends a price cap (`X-Max-Price`) a little above the endpoint's current price, and okdata refuses a call priced above the cap before it runs. Change the cap with **Options > Max Price Per Call (USD)**; Any Endpoint > Call defaults to $0.10.
-
-Messages from okdata show its code and what to do, such as `insufficient_balance` (top up in the console) or `max_price_exceeded` (raise the cap); every code is listed at [okdata.online/docs/errors](https://okdata.online/docs/errors/?src=n8n-node).
+Messages from okdata show its code and what to do, such as `insufficient_balance` (top up in the console); every code is listed at [okdata.online/docs/errors](https://okdata.online/docs/errors/?src=n8n-node).
 
 ## Compatibility
 
